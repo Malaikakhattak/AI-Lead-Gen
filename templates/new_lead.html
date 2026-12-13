@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Add lead{% endblock %}
+{% block page_heading %}Add a new lead{% endblock %}
+{% block content %}
+<div class="form-layout">
+  <section class="form-copy"><span class="eyebrow">LEAD PROFILE</span><h2>Know your next<br>best opportunity.</h2><p>Enter the lead's details and engagement signals. The ML model will estimate conversion likelihood and generate a follow-up suggestion.</p><div class="form-tip"><b>Helpful tip</b><p>Use realistic values. For this demo, budget is entered in your preferred currency unit.</p></div></section>
+  <form class="panel lead-form" method="POST">
+    <div class="form-heading"><h3>Contact information</h3><span>All fields marked * are required</span></div>
+    <div class="form-grid">
+      <label>Full name *<input name="name" required placeholder="e.g. Ayesha Khan"></label>
+      <label>Email address *<input name="email" type="email" required placeholder="name@example.com"></label>
+      <label>Industry<select name="industry"><option>Real Estate</option><option>E-commerce</option><option>Services</option></select></label>
+      <label>Lead source<select name="source"><option>Google Ads</option><option>Facebook Ads</option><option>Instagram</option><option>Website</option><option>Referral</option></select></label>
+      <label>Estimated budget *<input name="budget" type="number" min="0" step="100" required value="50000"></label>
+      <label>Number of interactions *<input name="interactions" type="number" min="0" max="100" required value="4"></label>
+      <label>Days since last contact *<input name="days_since_contact" type="number" min="0" max="365" required value="3"></label>
+      <label>Pages viewed *<input name="pages_viewed" type="number" min="0" max="100" required value="5"></label>
+    </div>
+    <label class="check-label"><input type="checkbox" name="requested_callback"> Customer requested a callback</label>
+    <div class="form-actions"><a class="button button-ghost" href="{{ url_for('leads_page') }}">Cancel</a><button class="button button-primary" type="submit">Analyze & save lead →</button></div>
+  </form>
+</div>
+{% endblock %}

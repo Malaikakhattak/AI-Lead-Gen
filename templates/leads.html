@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Leads{% endblock %}
+{% block page_heading %}All leads{% endblock %}
+{% block content %}
+<section class="page-intro"><div><p>Manage contacts and review their predicted conversion potential.</p></div><a class="button button-outline" href="{{ url_for('export_leads') }}">↓ Export CSV</a></section>
+<article class="panel">
+{% if leads %}
+<div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>INDUSTRY</th><th>SOURCE</th><th>BUDGET</th><th>PROBABILITY</th><th>CATEGORY</th><th></th></tr></thead><tbody>
+{% for lead in leads %}
+<tr><td><a class="person" href="{{ url_for('lead_detail', lead_id=lead.id) }}"><span class="avatar">{{ lead.name[:1]|upper }}</span><span><b>{{ lead.name }}</b><small>{{ lead.email }}</small></span></a></td><td>{{ lead.industry }}</td><td>{{ lead.source }}</td><td>{{ "{:,.0f}".format(lead.budget) }}</td><td><b>{{ (lead.probability*100)|round|int }}%</b></td><td><span class="pill {{ lead.category|lower }}">{{ lead.category }}</span></td><td><a class="arrow-link" href="{{ url_for('lead_detail', lead_id=lead.id) }}">→</a></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty">No leads found. Add a lead to populate this page.</div>{% endif %}
+</article>
+{% endblock %}

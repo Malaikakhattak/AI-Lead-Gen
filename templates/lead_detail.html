@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Lead details{% endblock %}
+{% block page_heading %}Lead insights{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Review the prediction and recommended next step for this contact.</p><a class="text-link" href="{{ url_for('leads_page') }}">← Back to leads</a></div>
+<section class="detail-grid">
+  <article class="panel detail-person"><span class="avatar avatar-large">{{ lead.name[:1]|upper }}</span><h2>{{ lead.name }}</h2><p>{{ lead.email }}</p><span class="pill {{ lead.category|lower }}">{{ lead.category }} potential</span><div class="detail-meta"><div><small>INDUSTRY</small><b>{{ lead.industry }}</b></div><div><small>LEAD SOURCE</small><b>{{ lead.source }}</b></div><div><small>ESTIMATED BUDGET</small><b>{{ "{:,.0f}".format(lead.budget) }}</b></div></div></article>
+  <article class="panel prediction-card"><span class="eyebrow">MODEL PREDICTION</span><div class="big-score">{{ (lead.probability*100)|round|int }}<small>%</small></div><p>Estimated conversion probability</p><div class="progress progress-large"><i style="width:{{ lead.probability*100 }}%"></i></div><div class="note-box"><b>How to read this</b><p>This is a model estimate from synthetic training data, not a guarantee that the person will convert.</p></div></article>
+</section>
+<article class="panel recommendation-panel"><span class="eyebrow">NEXT BEST ACTION</span><h3>Suggested follow-up</h3><p>{{ lead.recommendation }}</p></article>
+<article class="panel"><div class="panel-heading"><div><span class="eyebrow">ENGAGEMENT SIGNALS</span><h3>Lead information</h3></div></div><div class="signal-grid"><div><small>Interactions</small><b>{{ lead.interactions }}</b></div><div><small>Days since contact</small><b>{{ lead.days_since_contact }}</b></div><div><small>Pages viewed</small><b>{{ lead.pages_viewed }}</b></div><div><small>Callback requested</small><b>{{ "Yes" if lead.requested_callback else "No" }}</b></div></div></article>
+{% endblock %}
